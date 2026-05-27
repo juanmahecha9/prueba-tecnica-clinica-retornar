@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm
+    container_name: anythingllm_poc
+    ports:
+      - "3001:3001"
+    cap_add:
+      - SYS_ADMIN
+    volumes:
+      # Montamos el volumen para persistir la base de datos vectorial y configuraciones
+      - ./storage:/app/server/storage
+      # Archivo de variables de entorno (debe existir antes de levantar el contenedor)
+      - ./storage/.env:/app/server/.env
+    environment:
+      - STORAGE_DIR=/app/server/storage
+    restart: unless-stopped
